@@ -1,0 +1,14 @@
+Flask==3.0.3
+Werkzeug==3.0.3
+pytesseract==0.3.13
+Pillow==10.4.0
+opencv-python-headless==4.10.0.84
+numpy==1.26.4
+PyMuPDF==1.24.9
+langdetect==1.0.9
+deep-translator==1.11.4
+gTTS==2.5.3
+reportlab==4.2.2
+python-docx==1.1.2
+python-dotenv==1.0.1
+anthropic==0.34.2

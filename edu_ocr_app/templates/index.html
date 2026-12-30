@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI-Based Multilingual Education Through OCR</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="app-header">
+  <h1>AI-Based Multilingual Education Through OCR</h1>
+  <p class="subtitle">Upload &rarr; OCR &rarr; Detect Language &rarr; Translate &rarr; AI Explain/Summarize &rarr; Listen &rarr; Download</p>
+</header>
+
+<main class="container">
+
+  <!-- Module 1 & 2: Upload -->
+  <section class="card" id="upload-card">
+    <h2>1. Upload Document</h2>
+    <div class="form-row">
+      <label for="fileInput">Image or PDF (JPG, JPEG, PNG, PDF)</label>
+      <input type="file" id="fileInput" accept=".jpg,.jpeg,.png,.pdf">
+    </div>
+    <div class="form-row">
+      <label for="ocrLanguage">OCR Script / Source Language</label>
+      <select id="ocrLanguage">
+        {% for lang in ocr_languages %}
+        <option value="{{ lang }}" {% if lang == 'English' %}selected{% endif %}>{{ lang }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <button class="btn primary" id="ocrBtn">Run OCR</button>
+    <p class="status" id="uploadStatus"></p>
+  </section>
+
+  <!-- Result: Original OCR text + detected language -->
+  <section class="card result-card" id="ocrResultCard" hidden>
+    <h2>2. Original OCR Text</h2>
+    <p class="badge" id="detectedLanguage"></p>
+    <textarea id="ocrText" rows="8" placeholder="Extracted text will appear here (editable)"></textarea>
+  </section>
+
+  <!-- Module 6: Translation -->
+  <section class="card" id="translateCard" hidden>
+    <h2>3. Translate</h2>
+    <div class="form-row inline">
+      <div>
+        <label for="sourceLang">Source Language</label>
+        <select id="sourceLang">
+          <option value="auto" selected>Auto-detect</option>
+          {% for lang in languages %}
+          <option value="{{ lang }}">{{ lang }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label for="targetLang">Target Language</label>
+        <select id="targetLang">
+          {% for lang in languages %}
+          <option value="{{ lang }}" {% if lang == 'Telugu' %}selected{% endif %}>{{ lang }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    <button class="btn primary" id="translateBtn">Translate</button>
+    <p class="status" id="translateStatus"></p>
+  </section>
+
+  <section class="card result-card" id="translateResultCard" hidden>
+    <h2>4. Translated Text</h2>
+    <textarea id="translatedText" rows="8"></textarea>
+  </section>
+
+  <!-- Module 7: AI Explanation -->
+  <section class="card" id="explainCard" hidden>
+    <h2>5. AI Explanation &amp; Summary</h2>
+    <button class="btn primary" id="explainBtn">Explain / Summarize</button>
+    <p class="status" id="explainStatus"></p>
+  </section>
+
+  <section class="card result-card" id="explainResultCard" hidden>
+    <h3>Simple Explanation</h3>
+    <p id="explanationText" class="result-block"></p>
+    <h3>Summary</h3>
+    <p id="summaryText" class="result-block"></p>
+    <h3>Important Points</h3>
+    <ul id="pointsList" class="result-block"></ul>
+  </section>
+
+  <!-- Module 8: TTS -->
+  <section class="card" id="ttsCard" hidden>
+    <h2>6. Text-to-Speech</h2>
+    <div class="form-row">
+      <label for="ttsLanguage">Speech Language</label>
+      <select id="ttsLanguage">
+        {% for lang in tts_languages %}
+        <option value="{{ lang }}" {% if lang == 'Telugu' %}selected{% endif %}>{{ lang }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <button class="btn primary" id="ttsBtn">Generate Audio</button>
+    <p class="status" id="ttsStatus"></p>
+    <audio id="audioPlayer" controls hidden></audio>
+  </section>
+
+  <!-- Module 9: Export -->
+  <section class="card" id="downloadCard" hidden>
+    <h2>7. Download Results</h2>
+    <div class="download-buttons">
+      <button class="btn secondary" id="downloadPdfBtn">Download PDF</button>
+      <button class="btn secondary" id="downloadDocxBtn">Download DOCX</button>
+      <button class="btn secondary" id="downloadMp3Btn">Download MP3</button>
+    </div>
+  </section>
+
+</main>
+
+<footer class="app-footer">
+  <p>College Project &middot; AI-Based Multilingual Education Through OCR &middot; Based on "Multilingual Education through OCR and AI"</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
